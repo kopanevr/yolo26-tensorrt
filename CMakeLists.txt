@@ -4,9 +4,8 @@ project(yolo26-tensorrt VERSION 0.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(TENSORRT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/tensorrt/TensorRT-11.5.0.63")
-
-set(TensorRT-Enterprise_DIR "${TENSORRT_ROOT}/cmake")
+set(TENSORRT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/tensorrt/TensorRT-11.5.0.63")
+list(APPEND CMAKE_PREFIX_PATH "${TENSORRT_DIR}/cmake")
 
 find_package(CUDAToolkit REQUIRED)
 find_package(TensorRT-Enterprise CONFIG REQUIRED)
@@ -22,9 +21,10 @@ target_include_directories(yolo26-tensorrt PRIVATE
 
 target_link_libraries(yolo26-tensorrt PRIVATE
     CUDA::cudart
-    nvinfer
+    TRT::tensorrt
 )
 
 set_target_properties(yolo26-tensorrt PROPERTIES
-    BUILD_RPATH "${TENSORRT_ROOT}/lib"
+    BUILD_RPATH "${TENSORRT_DIR}/lib"
+    INSTALL_RPATH "${TENSORRT_DIR}/lib" # Чтобы работало и после установки
 )
