@@ -2,9 +2,9 @@
 
 //
 
-class IInference {
+class IInferenceEngine {
 public:
-  ~IInference() = default;
+  ~IInferenceEngine() = default;
 
   virtual void infer() = 0;
 };

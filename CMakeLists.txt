@@ -11,12 +11,14 @@ find_package(CUDAToolkit REQUIRED)
 find_package(TensorRT-Enterprise CONFIG REQUIRED)
 
 add_executable(yolo26-tensorrt
-    src/processor.cpp
+    src/Processor.cpp
     src/main.cpp
 )
 
 target_include_directories(yolo26-tensorrt PRIVATE
-    src/_
+    include/core
+    include/pipeline
+    include/trt
 )
 
 target_link_libraries(yolo26-tensorrt PRIVATE
