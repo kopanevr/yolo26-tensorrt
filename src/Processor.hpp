@@ -2,9 +2,11 @@
 
 //
 
+/// @brief
 class Processor {
 public:
-  Processor() = default;
+  Processor(&)
+      : {}
 
   int run();
 };
