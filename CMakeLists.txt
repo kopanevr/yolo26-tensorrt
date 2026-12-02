@@ -28,5 +28,4 @@ target_link_libraries(yolo26-tensorrt PRIVATE
 
 set_target_properties(yolo26-tensorrt PROPERTIES
     BUILD_RPATH "${TENSORRT_DIR}/lib"
-    INSTALL_RPATH "${TENSORRT_DIR}/lib" # Чтобы работало и после установки
 )
