@@ -2,6 +2,7 @@
 
 //
 
+#include <vector>
 #include <functional>
 #include <memory>
 
@@ -11,7 +12,7 @@
 class IDetector {
 public:
   ~IDetector() = default;
-  virtual void infer() = 0;
+  virtual std::vector<Detection> insfer() = 0;
 };
 
 using DetectorFactory = std::function<std::unique_ptr<IDetector>()>;

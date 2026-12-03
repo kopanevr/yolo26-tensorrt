@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(TENSORRT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/tensorrt/TensorRT-11.5.0.63")
-list(APPEND CMAKE_PREFIX_PATH "${TENSORRT_DIR}/cmake")
+set(TensorRT-Enterprise_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/tensorrt/TensorRT-11.5.0.63")
 
 find_package(CUDAToolkit REQUIRED)
 find_package(TensorRT-Enterprise CONFIG REQUIRED)
