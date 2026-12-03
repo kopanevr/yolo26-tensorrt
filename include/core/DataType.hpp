@@ -2,6 +2,7 @@
 
 //
 
+namespace {
 /// @brief
 struct BoundingBox {
   float x1{0.0f};
@@ -10,8 +11,18 @@ struct BoundingBox {
   float y2{0.0f};
 };
 
+/// @brief
 struct Detection {
-  int class_id;
+  int classId;
   float confidence;
   BoundingBox box;
 };
+
+///
+struct Frame {
+  const unsigned char *data{nullptr};
+  int width{0};
+  int height{0};
+  int channels{3};
+};
+}

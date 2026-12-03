@@ -1,2 +1,4 @@
-FROM ubuntu:24.04
-WORKDIR
+FROM ubuntu:26.04
+WORKDIR /app
+
+RUN
